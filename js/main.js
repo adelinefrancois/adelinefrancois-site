@@ -38,31 +38,4 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-/* Formulaire de contact */
-const form = document.getElementById('contact-form');
-if (form) {
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = form.querySelector('.btn-envoyer');
-    btn.textContent = 'Envoi…';
-    btn.disabled = true;
-
-    try {
-      const res = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString()
-      });
-      if (res.ok) {
-        form.style.display = 'none';
-        document.querySelector('.form-success').style.display = 'block';
-      } else {
-        btn.textContent = 'Réessayer';
-        btn.disabled = false;
-      }
-    } catch {
-      btn.textContent = 'Réessayer';
-      btn.disabled = false;
-    }
-  });
-}
+/* Formulaire de contact — soumission native pour Netlify Forms */
